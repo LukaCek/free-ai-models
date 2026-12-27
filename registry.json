@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-12-27",
   "default_group": "free-models",
   "description": "Curated registry of AI API providers with ongoing free access or clearly marked prototype/trial access. No API keys are stored here.",
   "providers": [
@@ -521,6 +521,245 @@
             "coding"
           ],
           "notes": "NVIDIA Build advertises free development endpoint; account access and tool compatibility not verified. Trial terms apply."
+        }
+      ]
+    },
+    {
+      "id": "coarena",
+      "name": "Coarena (restricted catalog entry)",
+      "enabled": true,
+      "chat_completions_url": "https://coarena.ai/api/v1/chat/completions",
+      "api_mode": "openai_chat_completions",
+      "api_key_env": "COARENA_API_KEY",
+      "signup_url": "https://coarena.ai/account/api",
+      "free_tier": {
+        "type": "restricted_free",
+        "default_group_eligible": false,
+        "summary": "Daily account-dependent free allowance; no guaranteed dollar amount. 30 requests/min, 2 simultaneous per account. General gateway/share access requires written approval. API content can be retained indefinitely and licensed for datasets. Catalog only: never automatically route requests."
+      },
+      "sources": [
+        "https://coarena.ai/docs",
+        "https://coarena.ai/terms",
+        "https://coarena.ai/privacy"
+      ],
+      "models": [
+        {
+          "id": "deepseek-v4-1-flash-1017",
+          "enabled": true,
+          "include_in_default_group": false,
+          "status": "advertised-free-restricted",
+          "capabilities": [
+            "text"
+          ],
+          "free_limits": {
+            "rpm": 30,
+            "concurrent": 2
+          },
+          "notes": "Published free listing; account allowance and upstream capability not independently verified. Not eligible for automatic routing."
+        },
+        {
+          "id": "gpt-6-1-sol",
+          "enabled": true,
+          "include_in_default_group": false,
+          "status": "advertised-free-restricted",
+          "capabilities": [
+            "text"
+          ],
+          "free_limits": {
+            "rpm": 30,
+            "concurrent": 2
+          },
+          "notes": "Published free listing; account allowance and upstream capability not independently verified. Not eligible for automatic routing."
+        },
+        {
+          "id": "gpt-6-1-terra",
+          "enabled": true,
+          "include_in_default_group": false,
+          "status": "advertised-free-restricted",
+          "capabilities": [
+            "text"
+          ],
+          "free_limits": {
+            "rpm": 30,
+            "concurrent": 2
+          },
+          "notes": "Published free listing; account allowance and upstream capability not independently verified. Not eligible for automatic routing."
+        },
+        {
+          "id": "gpt-6-2-sol",
+          "enabled": true,
+          "include_in_default_group": false,
+          "status": "advertised-free-restricted",
+          "capabilities": [
+            "text"
+          ],
+          "free_limits": {
+            "rpm": 30,
+            "concurrent": 2
+          },
+          "notes": "Published free listing; account allowance and upstream capability not independently verified. Not eligible for automatic routing."
+        },
+        {
+          "id": "gpt-6-luna",
+          "enabled": true,
+          "include_in_default_group": false,
+          "status": "advertised-free-restricted",
+          "capabilities": [
+            "text"
+          ],
+          "free_limits": {
+            "rpm": 30,
+            "concurrent": 2
+          },
+          "notes": "Published free listing; account allowance and upstream capability not independently verified. Not eligible for automatic routing."
+        }
+      ]
+    },
+    {
+      "id": "freemodel",
+      "name": "FreeModel (restricted catalog entry)",
+      "enabled": true,
+      "chat_completions_url": "https://freemodel.in/v1/chat/completions",
+      "api_mode": "openai_chat_completions",
+      "api_key_env": "FREEMODEL_API_KEY",
+      "signup_url": "https://freemodel.in/register",
+      "free_tier": {
+        "type": "restricted_manual_claim",
+        "default_group_eligible": false,
+        "summary": "1,000,000 weighted tokens per 30-day cycle, manually claimed after initial period, with Telegram verification and no card. 30 RPM, 400,000 TPM, 3 concurrent across the account. No sharing/resale without written permission; no service mainly repackaging FreeModel. Catalog only; no automatic routing."
+      },
+      "sources": [
+        "https://freemodel.in/docs/free-plan",
+        "https://freemodel.in/models",
+        "https://freemodel.in/docs/model-ids",
+        "https://freemodel.in/terms",
+        "https://freemodel.in/privacy"
+      ],
+      "models": [
+        {
+          "id": "gpt-6.2-astra",
+          "enabled": true,
+          "include_in_default_group": false,
+          "status": "advertised-free-restricted",
+          "capabilities": [
+            "text",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "free_limits": {
+            "rpm": 30,
+            "tpm": 400000,
+            "concurrent": 3,
+            "weighted_tokens_per_30_days_shared": 1000000,
+            "input_multiplier": 4,
+            "output_multiplier": 20
+          },
+          "notes": "Account-level free limits; advertised capabilities, not independently tested. Not eligible for automatic routing."
+        },
+        {
+          "id": "gpt-6-luna",
+          "enabled": true,
+          "include_in_default_group": false,
+          "status": "advertised-free-restricted",
+          "capabilities": [
+            "text",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "free_limits": {
+            "rpm": 30,
+            "tpm": 400000,
+            "concurrent": 3,
+            "weighted_tokens_per_30_days_shared": 1000000,
+            "input_multiplier": 1,
+            "output_multiplier": 4
+          },
+          "notes": "Account-level free limits; advertised capabilities, not independently tested. Not eligible for automatic routing."
+        },
+        {
+          "id": "grok-4.7",
+          "enabled": true,
+          "include_in_default_group": false,
+          "status": "advertised-free-restricted",
+          "capabilities": [
+            "text",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "free_limits": {
+            "rpm": 30,
+            "tpm": 400000,
+            "concurrent": 3,
+            "weighted_tokens_per_30_days_shared": 1000000,
+            "input_multiplier": 1,
+            "output_multiplier": 1
+          },
+          "notes": "Account-level free limits; advertised capabilities, not independently tested. Not eligible for automatic routing."
+        },
+        {
+          "id": "claude-haiku-5.5",
+          "enabled": true,
+          "include_in_default_group": false,
+          "status": "advertised-free-restricted",
+          "capabilities": [
+            "text",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "free_limits": {
+            "rpm": 30,
+            "tpm": 400000,
+            "concurrent": 3,
+            "weighted_tokens_per_30_days_shared": 1000000,
+            "input_multiplier": 1,
+            "output_multiplier": 1
+          },
+          "notes": "Account-level free limits; advertised capabilities, not independently tested. Not eligible for automatic routing."
+        },
+        {
+          "id": "glm-5.3-flash",
+          "enabled": true,
+          "include_in_default_group": false,
+          "status": "advertised-free-restricted",
+          "capabilities": [
+            "text",
+            "reasoning",
+            "tools"
+          ],
+          "free_limits": {
+            "rpm": 30,
+            "tpm": 400000,
+            "concurrent": 3,
+            "weighted_tokens_per_30_days_shared": 1000000,
+            "input_multiplier": 1,
+            "output_multiplier": 1
+          },
+          "notes": "Account-level free limits; advertised capabilities, not independently tested. Not eligible for automatic routing."
+        },
+        {
+          "id": "deepseek-v4.1-flash-1017",
+          "enabled": true,
+          "include_in_default_group": false,
+          "status": "advertised-free-restricted",
+          "capabilities": [
+            "text",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "free_limits": {
+            "rpm": 30,
+            "tpm": 400000,
+            "concurrent": 3,
+            "weighted_tokens_per_30_days_shared": 1000000,
+            "input_multiplier": 1,
+            "output_multiplier": 1
+          },
+          "notes": "Account-level free limits; advertised capabilities, not independently tested. Not eligible for automatic routing."
         }
       ]
     }
