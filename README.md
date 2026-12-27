@@ -65,6 +65,21 @@ Cloudflare retired Nemotron 3 120B A12B on November 20, 2026. The entry is disab
 
 NVIDIA Build currently exposes several models as **Free Endpoint** / free serverless APIs for development. These endpoints are still governed by NVIDIA API Trial/prototype terms rather than an ordinary production free tier. They are deliberately kept classified as `prototype_trial` while being explicitly enabled as late fallbacks in this registry's `free-models` pool.
 
+### Restricted catalog entries: Coarena and FreeModel
+
+These two APIs are cataloged for discovery, **not enabled for automatic proxy routing**. Both have provider conditions that restrict sharing or general gateway access; permission for a shared gateway must be obtained from the relevant provider first. API credentials are owned and maintained locally by the account owner. Do not combine accounts to evade quotas.
+
+| Provider | Advertised free access | Registration and documentation |
+|---|---|---|
+| Coarena | Account-defined daily allocation; 30 RPM, 2 concurrent | [API page](https://coarena.ai/account/api), [docs](https://coarena.ai/docs), [terms](https://coarena.ai/terms), [privacy](https://coarena.ai/privacy) |
+| FreeModel | 1M weighted tokens every 30 days, claimed manually after initial period; 30 RPM, 400k TPM, 3 concurrent | [Register](https://freemodel.in/register), [free plan](https://freemodel.in/docs/free-plan), [terms](https://freemodel.in/terms), [privacy](https://freemodel.in/privacy) |
+
+Coarena requires account sign-in and key creation on its API page. The advertised free models are DeepSeek V4.1 Flash 1017, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6.2 Sol and GPT-6 Luna. Its actual allowance is account-specific; purchasing credits ends the free daily allowance. API inputs and outputs may be retained indefinitely and used in licensed datasets, so do not send confidential content.
+
+FreeModel requires one-time Telegram verification before key creation. Its six advertised free models are GPT-6.2 Astra, GPT-6 Luna, Grok 4.7, Claude Haiku 5.5, GLM-5.3 Flash and DeepSeek V4.1 Flash 1017. Astra uses 4x input / 20x output free-token weights; Luna uses 1x / 4x. The other four use 1x / 1x. FreeModel states it does not store ordinary chat-completion text, but upstream model providers still receive requests. Use only appropriate non-confidential content under the applicable terms.
+
+The existing SimpleAIProxy importer intentionally excludes these entries from its generated credential-backed providers and default pool; older admin UI versions may not display non-eligible entries. They are listed here with signup links and public metadata for informed discovery. A future read-only catalog view can display them without activating routing. No credentials, account creation, paid models, or live inference are part of this update.
+
 ## Environment variables
 
 SimpleAIProxy resolves credentials locally using the registry metadata. Typical variables are:
@@ -118,4 +133,4 @@ When updating this registry:
 5. Update `updated_at` whenever verified availability, limits, endpoints, or model IDs change.
 6. Never commit API keys, OAuth tokens, account identifiers, or other secrets.
 
-Catalog refreshed: **2026-11-26** (Google, Groq, SambaNova, Cloudflare and NVIDIA GLM-5.3 documentation checked; actual credential quotas, Mistral and unchanged NVIDIA models require separate verification). No live inference tests performed.
+Catalog refreshed: **2026-12-27** (added restricted catalog entries from official Coarena and FreeModel documentation; not live-tested). Previous free-pool verification remains dated 2026-11-26.
